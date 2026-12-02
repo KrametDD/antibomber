@@ -19,11 +19,12 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
-
     - name: Install Android SDK 34
-      run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+      run: |
+        SDKMGR=$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+        echo "Using sdkmanager: $SDKMGR"
+        yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+        "$SDKMGR" "platforms;android-34" "build-tools;34.0.0"
 
     - name: Build Debug APK
       run: bash ./gradlew assembleDebug --stacktrace
