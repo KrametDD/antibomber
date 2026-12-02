@@ -1,28 +1,21 @@
-# Gradle & Android build artifacts
-.gradle/
-build/
-*/build/
-unified/build/
-unified/app/build/
+*.iml
 *.apk
 *.aab
 *.ap_
 *.dex
-.kotlin/
-
-# IDE & OS
-.idea/
-*.iml
-.DS_Store
-Thumbs.db
-captures/
-local.properties
-unified/local.properties
-
-# Signing keys & local secrets
 *.jks
 *.keystore
+.gradle/
+build/
+app/build/
+dist/
+/local.properties
+/.idea/
+.DS_Store
+Thumbs.db
+/captures/
 keystore.properties
-unified/keystore.properties
-unified/fastlane/fastlane.json
-unified/fastlane/report.xml
+fastlane/fastlane.json
+fastlane/report.xml
+.kotlin/
+release-keystore.jks

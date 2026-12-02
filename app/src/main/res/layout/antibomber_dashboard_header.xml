@@ -153,6 +153,15 @@
             android:gravity="start|center_vertical"
             android:paddingStart="4dp"
             android:text="@string/ab_sender_check" />
+
+        <Button
+            android:id="@+id/btnCheckUpdates"
+            style="@style/Widget.AntiBomber.QuietButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="start|center_vertical"
+            android:paddingStart="4dp"
+            android:textColor="@color/ab_text_secondary" />
     </LinearLayout>
 
     <LinearLayout

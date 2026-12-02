@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_dark">#121824</color>
-    <color name="card_dark">#1E2638</color>
-    <color name="shield_green">#00E676</color>
-    <color name="shield_red">#FF5252</color>
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#8E9AA8</color>
-    <color name="accent_blue">#2979FF</color>
-    <color name="badge_bg">#2C364D</color>
+
 </resources>

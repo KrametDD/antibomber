@@ -86,4 +86,26 @@
     <string name="ab_sender_allowed">Отправитель добавлен в белый список</string>
     <string name="ab_tile_role_required">Назначьте приложение СМС</string>
     <string name="ab_empty_sms">СМС без текста</string>
+    <string name="ab_check_updates">Проверить обновления · v%1$s</string>
+    <string name="ab_update_checking">Проверяем обновления на GitHub…</string>
+    <string name="ab_update_available_title">Доступно обновление v%1$s</string>
+    <string name="ab_update_available_body">Установлена версия %1$s.\nРазмер файла: %2$s\n\n%3$s</string>
+    <string name="ab_update_no_notes">Список изменений не указан.</string>
+    <string name="ab_update_install_now">Скачать и установить</string>
+    <string name="ab_update_open_github">Открыть GitHub</string>
+    <string name="ab_update_later">Позже</string>
+    <string name="ab_update_up_to_date">Установлена последняя версия (%1$s)</string>
+    <string name="ab_update_no_releases">На GitHub пока нет опубликованных релизов.</string>
+    <string name="ab_update_no_apk">В последнем релизе не найден APK-файл.</string>
+    <string name="ab_update_downloading">Загрузка обновления…</string>
+    <string name="ab_update_downloading_pct">Загрузка обновления: %1$d%%</string>
+    <string name="ab_update_verifying">Проверка целостности SHA-256…</string>
+    <string name="ab_update_error_title">Не удалось обновить</string>
+    <string name="ab_update_network_error">Ошибка подключения к GitHub: %1$s</string>
+    <string name="ab_update_checksum_missing">В релизе отсутствует SHA-256 сумма для проверки APK.</string>
+    <string name="ab_update_checksum_mismatch">Ошибка проверки целостности APK (SHA-256 не совпал). Установка отменена.</string>
+    <string name="ab_update_permission_title">Разрешите установку</string>
+    <string name="ab_update_permission_message">Для установки обновлений с GitHub разрешите Антибомберу установку приложений из этого источника, затем вернитесь.</string>
+    <string name="ab_update_open_settings">Настройки</string>
+    <string name="ab_update_installer_failed">Не удалось открыть установщик Android.</string>
 </resources>
