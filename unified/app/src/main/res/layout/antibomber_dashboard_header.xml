@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="16dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="@string/ab_app_name"
+        android:textColor="@color/ab_text_primary"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/ab_bg_card"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvShieldStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="@string/ab_shield_inactive"
+                    android:textColor="@color/ab_text_primary"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvShieldDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/ab_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/switchShield"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/ab_shield_switch"
+                android:minHeight="48dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSmsRole"
+            style="@style/Widget.AntiBomber.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/ab_shield_green"
+            android:text="@string/ab_set_sms_default"
+            android:textColor="@color/ab_on_accent" />
+
+        <Button
+            android:id="@+id/btnContacts"
+            style="@style/Widget.AntiBomber.QuietButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ab_enable_contacts"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnNotifications"
+            style="@style/Widget.AntiBomber.QuietButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ab_enable_notifications"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnDefaultApps"
+            style="@style/Widget.AntiBomber.QuietButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ab_default_apps"
+            android:textColor="@color/ab_text_secondary"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/ab_bg_card"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/deliveryMode"
+            android:text="@string/ab_delivery_mode"
+            android:textColor="@color/ab_text_secondary"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@id/deliveryMode"
+            style="@style/Widget.AntiBomber.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:backgroundTint="@color/ab_badge_bg"
+            android:drawableEnd="@drawable/ic_arrow_down_vector"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/ab_text_secondary"
+            android:gravity="start|center_vertical"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp" />
+
+        <CheckBox
+            android:id="@+id/keepIntercepted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/ab_keep_intercepted"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnSenderLists"
+            style="@style/Widget.AntiBomber.QuietButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="start|center_vertical"
+            android:paddingStart="4dp"
+            android:text="@string/ab_sender_lists" />
+
+        <Button
+            android:id="@+id/btnSenderCheck"
+            style="@style/Widget.AntiBomber.QuietButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="start|center_vertical"
+            android:paddingStart="4dp"
+            android:text="@string/ab_sender_check" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ab_log_title"
+                android:textColor="@color/ab_text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBlockedCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/ab_text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnClearLog"
+            style="@style/Widget.AntiBomber.QuietButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/ab_clear_log"
+            android:text="@string/ab_clear_log_short" />
+    </LinearLayout>
+
+    <SearchView
+        android:id="@+id/historySearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:iconifiedByDefault="false"
+        android:queryHint="@string/ab_history_search"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvEmptyLog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/ab_bg_card"
+        android:padding="16dp"
+        android:text="@string/ab_empty_log"
+        android:textColor="@color/ab_text_secondary"
+        android:textSize="14sp" />
+</LinearLayout>

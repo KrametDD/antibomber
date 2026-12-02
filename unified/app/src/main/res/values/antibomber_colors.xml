@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ab_bg_dark">#121824</color>
+    <color name="ab_card_dark">#1E2638</color>
+    <color name="ab_shield_green">#ADE8D2</color>
+    <color name="ab_on_accent">#102921</color>
+    <color name="ab_attention">#F5C575</color>
+    <color name="ab_text_primary">#F5F7FB</color>
+    <color name="ab_text_secondary">#ADBACB</color>
+    <color name="ab_accent_blue">#2979FF</color>
+    <color name="ab_badge_bg">#2C364D</color>
+</resources>

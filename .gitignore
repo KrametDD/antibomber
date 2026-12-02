@@ -1,0 +1,28 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+*/build/
+unified/build/
+unified/app/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+.kotlin/
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+captures/
+local.properties
+unified/local.properties
+
+# Signing keys & local secrets
+*.jks
+*.keystore
+keystore.properties
+unified/keystore.properties
+unified/fastlane/fastlane.json
+unified/fastlane/report.xml

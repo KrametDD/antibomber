@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp">
+
+    <EditText
+        android:id="@+id/senderCheckInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/ab_sender_single_hint"
+        android:inputType="textNoSuggestions"
+        android:singleLine="true" />
+
+    <TextView
+        android:id="@+id/senderCheckResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp"
+        android:textSize="15sp"
+        android:visibility="gone" />
+</LinearLayout>

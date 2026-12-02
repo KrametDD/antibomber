@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Антибомбер</string>
+    <string name="app_subtitle">Фильтр уведомлений СМС</string>
+    <string name="access_required">Требуется доступ</string>
+    <string name="service_name">Служба защиты Антибомбер</string>
+    <string name="shield_active">Фильтр включён</string>
+    <string name="shield_inactive">Фильтр выключен</string>
+    <string name="shield_no_access">Нет доступа</string>
+    <string name="shield_connecting">Служба не подключена</string>
+    <string name="shield_desc_connecting">Фильтр начнёт работать после подключения службы уведомлений</string>
+    <string name="shield_no_sms">Нет приложения для СМС</string>
+    <string name="shield_desc_no_sms">Выберите приложение СМС по умолчанию в настройках Android</string>
+    <string name="shield_paused">Автофильтр на паузе</string>
+    <string name="shield_desc_paused">Белый и чёрный списки продолжают работать</string>
+    <string name="shield_desc_active">Применяется к уведомлениям приложения СМС</string>
+    <string name="shield_desc_inactive">Переключатель включает фильтр уведомлений</string>
+    <string name="perm_warning">Требуется разрешение на доступ к уведомлениям</string>
+    <string name="btn_grant_perm">Предоставить доступ</string>
+    <string name="stats_blocked">Скрыто уведомлений</string>
+    <string name="log_title">Скрытые уведомления</string>
+    <string name="clear_log">Очистить журнал</string>
+    <string name="empty_log">Скрытых уведомлений пока нет</string>
+    <string name="sender_lists">Списки отправителей</string>
+    <string name="allow_list">Белый список · всегда пропускать</string>
+    <string name="block_list">Чёрный список · скрывать уведомления</string>
+    <string name="sender_hint">Имя или номер, один на строку</string>
+    <string name="save_lists">Сохранить</string>
+    <string name="pause_filter">Пауза автофильтра</string>
+    <string name="resume_filter">Возобновить автофильтр</string>
+    <string name="unknown_sender">Неизвестный отправитель</string>
+    <string name="log_hidden">Уведомление скрыто</string>
+    <string name="log_blacklist">Отправитель в чёрном списке</string>
+    <string name="log_burst">Обнаружена серия кодов</string>
+</resources>

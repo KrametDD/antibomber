@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AntiBomber" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/ab_shield_green</item>
+        <item name="android:windowBackground">@color/ab_bg_dark</item>
+        <item name="android:statusBarColor">@color/ab_bg_dark</item>
+        <item name="android:navigationBarColor">@color/ab_bg_dark</item>
+    </style>
+
+    <style name="Widget.AntiBomber.Button" parent="@android:style/Widget.Material.Button">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Widget.AntiBomber.QuietButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ab_shield_green</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>
