@@ -1,14 +1,30 @@
 package com.defense.antibomber;
 
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
+import com.defense.antibomber.diagnostics.DiagnosticsErrorLog;
+
 import org.fossify.messages.R;
 
 public class ShieldTileService extends TileService {
+    private static final String LOG_TAG = "ShieldTileService";
+
+    public static void requestSync(Context context) {
+        if (context == null) return;
+        try {
+            Context appContext = context.getApplicationContext();
+            if (appContext == null) appContext = context;
+            TileService.requestListeningState(appContext, new ComponentName(appContext, ShieldTileService.class));
+        } catch (RuntimeException e) {
+            DiagnosticsErrorLog.record(LOG_TAG, e);
+        }
+    }
+
     private final SharedPreferences.OnSharedPreferenceChangeListener shieldChanged = (prefs, key) -> {
         if (FilterLog.KEY_SHIELD_ENABLED.equals(key)) refreshTile();
     };

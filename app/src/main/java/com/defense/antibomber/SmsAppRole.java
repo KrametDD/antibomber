@@ -5,10 +5,10 @@ import android.content.Context;
 import android.os.Build;
 import android.provider.Telephony;
 
-final class SmsAppRole {
+public final class SmsAppRole {
     private SmsAppRole() { }
 
-    static boolean isHeld(Context context) {
+    public static boolean isHeld(Context context) {
         if (Build.VERSION.SDK_INT >= 29) {
             RoleManager roles = context.getSystemService(RoleManager.class);
             if (roles != null && roles.isRoleAvailable(RoleManager.ROLE_SMS)) {

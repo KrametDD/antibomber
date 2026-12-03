@@ -44,3 +44,12 @@
 -keepclassmembers,allowobfuscation class ezvcard.parameter.* extends ezvcard.parameter.MediaTypeParameter {
     <init>(java.lang.String, java.lang.String, java.lang.String);
 }
+
+# AntiBomber
+-keep enum com.defense.antibomber.SmsDeliveryPolicy$* { *; }
+-keepclassmembers enum com.defense.antibomber.** {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+-keep class com.defense.antibomber.BlockedLogItem { *; }
+-keep class com.defense.antibomber.data.** { *; }

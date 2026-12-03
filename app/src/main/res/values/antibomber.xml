@@ -1,3 +1,8 @@
 <resources>
     <string name="antibomber_title">SMS filter settings</string>
+    <string name="antibomber_about_title">AntiBomber v%1$s</string>
+    <string name="antibomber_about_message">SMS bomber protection with built-in messaging client.\n\nLicense: GNU General Public License v3.0 (GPLv3)\nBased on Fossify Messages 1.10.2 (GPLv3)\nSource code: https://github.com/KrametDD/antibomber</string>
+    <string name="antibomber_about_github">GitHub</string>
+    <string name="antibomber_about_licenses">Licenses</string>
+    <string name="antibomber_shield_priority_hint">AntiBomber shield takes priority while active</string>
 </resources>

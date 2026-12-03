@@ -1,12 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ab_bg_dark">#121824</color>
-    <color name="ab_card_dark">#1E2638</color>
-    <color name="ab_shield_green">#ADE8D2</color>
-    <color name="ab_on_accent">#102921</color>
-    <color name="ab_attention">#F5C575</color>
-    <color name="ab_text_primary">#F5F7FB</color>
-    <color name="ab_text_secondary">#ADBACB</color>
-    <color name="ab_accent_blue">#2979FF</color>
-    <color name="ab_badge_bg">#2C364D</color>
+    <!-- Material 3 Light Palette (high contrast) -->
+    <color name="ab_primary">#0B6B53</color>
+    <color name="ab_on_primary">#FFFFFF</color>
+    <color name="ab_primary_container">#BCEEE0</color>
+    <color name="ab_on_primary_container">#002117</color>
+
+    <color name="ab_secondary">#3D6357</color>
+    <color name="ab_on_secondary">#FFFFFF</color>
+    <color name="ab_secondary_container">#D3ECE3</color>
+    <color name="ab_on_secondary_container">#0E2921</color>
+
+    <color name="ab_background">#F6F8FB</color>
+    <color name="ab_surface">#F6F8FB</color>
+    <color name="ab_on_surface">#141B24</color>
+    <color name="ab_surface_variant">#DFE5EC</color>
+    <color name="ab_on_surface_variant">#434E5E</color>
+
+    <color name="ab_surface_container_lowest">#FFFFFF</color>
+    <color name="ab_surface_container_low">#F0F4F8</color>
+    <color name="ab_surface_container">#E9EEF4</color>
+    <color name="ab_surface_container_high">#E2E8F0</color>
+    <color name="ab_surface_container_highest">#DAE1EB</color>
+
+    <color name="ab_outline">#6E7A8A</color>
+    <color name="ab_outline_variant">#CDD5E0</color>
+
+    <color name="ab_error">#BA1A1A</color>
+    <color name="ab_on_error">#FFFFFF</color>
+    <color name="ab_error_container">#FFDAD6</color>
+    <color name="ab_on_error_container">#410002</color>
+
+    <!-- Status colors (foreground + badge container) -->
+    <color name="ab_status_active">#0B6B53</color>
+    <color name="ab_status_active_container">#D2F4E9</color>
+    <color name="ab_status_inactive">#4A5568</color>
+    <color name="ab_status_inactive_container">#E4E9F0</color>
+    <color name="ab_status_attention">#8A4F00</color>
+    <color name="ab_status_attention_container">#FFECC8</color>
+    <color name="ab_status_intercepted">#1456B8</color>
+    <color name="ab_status_intercepted_container">#DCE9FF</color>
+    <color name="ab_status_discarded">#B3261E</color>
+    <color name="ab_status_discarded_container">#FCE1DF</color>
+    <color name="ab_status_silenced">#5E4296</color>
+    <color name="ab_status_silenced_container">#EDE5FF</color>
+    <color name="ab_status_restored">#0E6B47</color>
+    <color name="ab_status_restored_container">#D4F5E5</color>
+
+    <!-- Legacy compatibility aliases (light values for SenderListsActivity and pre-g04 layouts) -->
+    <color name="ab_bg_dark">@color/ab_background</color>
+    <color name="ab_card_dark">@color/ab_surface_container_low</color>
+    <color name="ab_shield_green">@color/ab_primary</color>
+    <color name="ab_on_accent">@color/ab_on_primary</color>
+    <color name="ab_attention">@color/ab_status_attention</color>
+    <color name="ab_text_primary">@color/ab_on_surface</color>
+    <color name="ab_text_secondary">@color/ab_on_surface_variant</color>
+    <color name="ab_accent_blue">#1456B8</color>
+    <color name="ab_badge_bg">@color/ab_surface_container_high</color>
 </resources>

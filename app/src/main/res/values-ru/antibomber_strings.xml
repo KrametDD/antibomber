@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Название приложения и базовые строки щита -->
+    <string name="ab_app_name">Антибомбер</string>
+    <string name="ab_delivery_mode">СМС вне белого списка</string>
+    <string name="ab_keep_intercepted">Сохранять перехваченные СМС в истории</string>
+    <string name="ab_keep_intercepted_hint">Сохранять отброшенные СМС в карантине, чтобы прочитать или вернуть их позже.</string>
+    <string name="ab_set_sms_default">Сделать приложением СМС</string>
+    <string name="ab_open_inbox">Открыть сообщения</string>
+    <string name="ab_default_apps">Сменить приложение СМС</string>
+    <string name="ab_role_required">Защита ждёт назначения</string>
+    <string name="ab_role_description">Выберите Антибомбер приложением СМС по умолчанию</string>
+    <string name="ab_role_unavailable">На этом устройстве выбор приложения СМС недоступен</string>
+    <string name="ab_enable_notifications">Включить уведомления</string>
+    <string name="ab_notify_disabled_description">Уведомления выключены в Android. Фильтр продолжает работать.</string>
+    <string name="ab_empty_allow_list_description">Белый список пуст. Выбранное правило применяется ко всем новым СМС.</string>
+    <string name="ab_shield_switch">Защита по белому списку</string>
+    <string name="ab_shield_active">Защита включена</string>
+    <string name="ab_shield_inactive">Защита выключена</string>
+    <string name="ab_shield_desc_active">Обычные уведомления только от отправителей из белого списка</string>
+    <string name="ab_shield_desc_active_contacts">Уведомления от контактов и отправителей из белого списка</string>
+    <string name="ab_shield_desc_inactive">СМС поступают как обычно</string>
+    <plurals name="ab_filter_count">
+        <item quantity="one">%1$d срабатывание</item>
+        <item quantity="few">%1$d срабатывания</item>
+        <item quantity="many">%1$d срабатываний</item>
+        <item quantity="other">%1$d срабатываний</item>
+    </plurals>
+
+    <!-- Чеклист онбординга -->
+    <string name="ab_onboarding_title">Первичная настройка</string>
+    <string name="ab_onboarding_progress">%1$d из %2$d</string>
+    <string name="ab_onboarding_step_sms_title">Приложение СМС по умолчанию</string>
+    <string name="ab_onboarding_step_sms_hint">Нужно, чтобы Антибомбер фильтровал входящие СМС</string>
+    <string name="ab_onboarding_step_contacts_title">Доступ к контактам</string>
+    <string name="ab_onboarding_step_contacts_hint">Разрешить уведомления от номеров из телефонной книги</string>
+    <string name="ab_onboarding_step_notifications_title">Уведомления</string>
+    <string name="ab_onboarding_step_notifications_hint">Получать уведомления о разрешённых СМС</string>
+    <string name="ab_onboarding_step_shield_title">Включить защиту</string>
+    <string name="ab_onboarding_step_shield_hint">Активируйте щит фильтрации по белому списку</string>
+
+    <!-- Режимы СМС вне белого списка (явные ключи, без ordinal) -->
+    <string name="ab_delivery_mode_silent_title">Все без уведомлений</string>
+    <string name="ab_delivery_mode_silent_desc">СМС от неизвестных отправителей сохраняются во входящие без звука и уведомления.</string>
+    <string name="ab_delivery_mode_discard_blocked_title">Удалять из чёрного списка, остальные тихо</string>
+    <string name="ab_delivery_mode_discard_blocked_desc">СМС из чёрного списка удаляются, остальные неизвестные приходят без уведомления.</string>
+    <string name="ab_delivery_mode_discard_outside_title">Удалять все вне белого списка</string>
+    <string name="ab_delivery_mode_discard_outside_desc">Все СМС вне белого списка и контактов отбрасываются или попадают в карантин истории.</string>
+
+    <!-- Статистика дашборда -->
+    <string name="ab_stats_today">Сегодня</string>
+    <string name="ab_stats_total">Всего</string>
+    <string name="ab_stats_quarantined">В карантине</string>
+
+    <!-- Быстрые действия и тема оформления -->
+    <string name="ab_diagnostics_report">Диагностический отчёт</string>
+    <string name="ab_theme_title">Тема оформления</string>
+    <string name="ab_theme_dialog_subtitle">Выберите оформление экранов Антибомбера</string>
+    <string name="ab_theme_system">Системная</string>
+    <string name="ab_theme_light">Светлая</string>
+    <string name="ab_theme_dark">Тёмная</string>
+
+    <!-- История фильтра и карантин -->
+    <string name="ab_log_title">История фильтра</string>
+    <string name="ab_clear_log">Очистить журнал</string>
+    <string name="ab_clear_log_short">Очистить</string>
+    <string name="ab_clear_log_title">Очистить историю фильтра?</string>
+    <string name="ab_clear_log_description">Записи и сохранённые в них СМС будут удалены.</string>
+    <string name="ab_empty_log">Срабатываний пока нет</string>
+    <string name="ab_history_search">Поиск по тексту или отправителю</string>
+    <string name="ab_log_filter_all">Все</string>
+    <string name="ab_log_filter_intercepted">Перехвачено</string>
+    <string name="ab_log_filter_silenced">Тихо</string>
+    <string name="ab_log_filter_discarded">Удалено</string>
+    <string name="ab_log_filter_restored">Восстановлено</string>
+    <string name="ab_log_badge_intercepted">Перехвачено</string>
+    <string name="ab_log_badge_silenced">Тихо</string>
+    <string name="ab_log_badge_discarded">Удалено</string>
+    <string name="ab_log_badge_restored">Восстановлено</string>
+    <string name="ab_log_show_full_numbers">Показать полные номера</string>
+    <string name="ab_log_hide_numbers">Скрыть номера</string>
+    <string name="ab_log_delete_entry_cd">Удалить запись</string>
+    <string name="ab_log_entry_deleted">Запись удалена</string>
+    <string name="ab_action_undo">Отменить</string>
+    <string name="ab_log_detail_sender">Отправитель</string>
+    <string name="ab_log_detail_subject">Тема</string>
+    <string name="ab_log_detail_received">Получено</string>
+    <string name="ab_log_detail_copy_text">Скопировать текст</string>
+    <string name="ab_log_detail_text_copied">Текст скопирован</string>
+    <string name="ab_log_detail_delete">Удалить</string>
+    <string name="ab_log_detail_restored_status">Возвращено во входящие</string>
+    <string name="ab_unknown_sender">Неизвестный отправитель</string>
+    <string name="ab_log_hidden">Уведомление скрыто</string>
+    <string name="ab_log_discarded">СМС вне белого списка не сохранено</string>
+    <string name="ab_log_silenced">СМС сохранено без уведомления</string>
+    <string name="ab_log_intercepted">Перехвачено. Нажмите, чтобы прочитать СМС</string>
+    <string name="ab_intercepted_sms">Перехваченное СМС</string>
+    <string name="ab_restore_sms">Вернуть во входящие</string>
+    <string name="ab_sms_restored">СМС возвращено во входящие</string>
+    <string name="ab_sms_restore_failed">Не удалось вернуть СМС. Проверьте выбранное приложение для СМС и попробуйте снова.</string>
+    <string name="ab_empty_sms">СМС без текста</string>
+
+    <!-- Списки отправителей -->
+    <string name="ab_sender_lists">Белый и чёрный списки</string>
+    <string name="ab_sender_lists_back">Назад</string>
+    <string name="ab_sender_search">Поиск по номеру или имени</string>
+    <string name="ab_add_sender">Добавить</string>
+    <string name="ab_add_from_contacts">Из контактов</string>
+    <string name="ab_edit_sender">Изменить отправителя</string>
+    <string name="ab_remove_sender">Удалить</string>
+    <string name="ab_senders_empty">Список пуст. Добавьте номер или имя отправителя.</string>
+    <string name="ab_senders_no_matches">Ничего не найдено</string>
+    <string name="ab_sender_missing">Введите номер или имя отправителя</string>
+    <string name="ab_sender_one_entry">Оставьте одну запись</string>
+    <string name="ab_sender_duplicate">Такая запись уже есть в списке</string>
+    <string name="ab_sender_added">Номер добавлен</string>
+    <string name="ab_picker_unavailable">Не удалось открыть телефонную книгу</string>
+    <string name="ab_picker_no_number">Не удалось прочитать номер контакта</string>
+    <string name="ab_allow_phonebook">Разрешать все номера из телефонной книги</string>
+    <string name="ab_enable_contacts">Разрешить доступ к контактам</string>
+    <string name="ab_contacts_unavailable_description">Телефонная книга недоступна. СМС с неизвестных номеров сохраняются без уведомлений.</string>
+    <string name="ab_contacts_unavailable_history">Телефонная книга недоступна. СМС с неизвестных номеров попадают в историю фильтра.</string>
+    <string name="ab_allow_list">Белый список</string>
+    <string name="ab_block_list">Чёрный список</string>
+    <string name="ab_block_list_priority">Белый список и разрешённые контакты имеют приоритет</string>
+    <string name="ab_sender_hint">Имя или номер, один на строку</string>
+    <string name="ab_sender_single_hint">Номер или имя отправителя</string>
+    <string name="ab_save_lists">Сохранить</string>
+    <string name="ab_allow_sender">В белый список</string>
+    <string name="ab_sender_allowed">Отправитель добавлен в белый список</string>
+    <string name="ab_sender_tab_count">%1$s (%2$d)</string>
+    <string name="ab_sender_add_title">Добавить отправителей</string>
+    <string name="ab_senders_add_summary">Добавлено %1$d, пропущено дубликатов %2$d</string>
+    <string name="ab_sender_preview_label">Предпросмотр после нормализации</string>
+    <string name="ab_sender_preview_more">и ещё %1$d</string>
+    <string name="ab_sender_preview_invalid_count">Некорректных строк: %1$d</string>
+    <string name="ab_sender_deleted">Отправитель удалён</string>
+    <string name="ab_contacts_permission_missing_hint">Чтобы настройка работала, нужен доступ к контактам.</string>
+    <string name="ab_senders_export">Экспорт списков</string>
+    <string name="ab_senders_import">Импорт списков</string>
+    <string name="ab_senders_export_title">Экспорт списков</string>
+    <string name="ab_senders_export_json">JSON — оба списка (рекомендуется)</string>
+    <string name="ab_senders_export_txt">TXT — только «%1$s»</string>
+    <string name="ab_senders_export_success">Списки экспортированы</string>
+    <string name="ab_senders_export_failed">Не удалось экспортировать списки</string>
+    <string name="ab_senders_import_summary">Добавлено %1$d, уже было %2$d, пропущено некорректных %3$d</string>
+    <string name="ab_senders_import_format_error">Неподдерживаемый или повреждённый файл резервной копии</string>
+    <string name="ab_senders_import_empty">В выбранном файле не найдено отправителей</string>
+    <string name="ab_senders_import_too_large">Выбранный файл слишком большой для импорта</string>
+    <string name="ab_senders_import_failed">Не удалось прочитать выбранный файл</string>
+    <string name="ab_file_picker_unavailable">Не удалось открыть выбор файла</string>
+
+    <!-- Диалог проверки отправителя -->
+    <string name="ab_sender_check">Проверить отправителя</string>
+    <string name="ab_sender_check_run">Проверить</string>
+    <string name="ab_sender_check_running">Проверяем правила фильтра</string>
+    <string name="ab_sender_check_normalized_label">Нормализованный вид</string>
+    <string name="ab_sender_check_normalized_arrow">%1$s → %2$s</string>
+    <string name="ab_sender_check_result_label">Результат</string>
+    <string name="ab_sender_check_reason_label">Причина</string>
+    <string name="ab_sender_kind_phone">Телефон</string>
+    <string name="ab_sender_kind_alphanumeric">Буквенный отправитель</string>
+    <string name="ab_check_normal">Применятся обычные правила приёма СМС.</string>
+    <string name="ab_check_allow">СМС попадёт во входящие с обычным уведомлением.</string>
+    <string name="ab_check_silent">СМС попадёт во входящие без уведомления.</string>
+    <string name="ab_check_history">СМС сохранится в истории фильтра без уведомления.</string>
+    <string name="ab_check_discard">Фильтр отбросит СМС.</string>
+    <string name="ab_check_allow_list">Отправитель есть в белом списке.</string>
+    <string name="ab_check_contact">Номер есть среди разрешённых контактов.</string>
+    <string name="ab_check_no_contacts">Телефонная книга недоступна.</string>
+    <string name="ab_check_block_list">Отправитель есть в чёрном списке.</string>
+    <string name="ab_check_outside_allow_list">Сработает правило для СМС вне белого списка.</string>
+
+    <!-- Плитка быстрых настроек -->
+    <string name="ab_tile_role_required">Назначьте приложение СМС</string>
+
+    <!-- OTA-обновления -->
+    <string name="ab_check_updates">Проверить обновления · v%1$s</string>
+    <string name="ab_update_checking_title">Проверка обновлений</string>
+    <string name="ab_update_checking">Проверяем обновления на GitHub…</string>
+    <string name="ab_update_available_title">Доступно обновление v%1$s</string>
+    <string name="ab_update_available_body">Установлена версия %1$s.\nРазмер файла: %2$s\n\n%3$s</string>
+    <string name="ab_update_size_unknown">Неизвестно</string>
+    <string name="ab_update_no_notes">Список изменений не указан.</string>
+    <string name="ab_update_install_now">Скачать и установить</string>
+    <string name="ab_update_open_github">Открыть GitHub</string>
+    <string name="ab_update_later">Позже</string>
+    <string name="ab_update_cancel">Отмена</string>
+    <string name="ab_update_up_to_date">Установлена последняя версия (%1$s)</string>
+    <string name="ab_update_no_releases">На GitHub пока нет опубликованных релизов.</string>
+    <string name="ab_update_no_apk">В последнем релизе не найден APK-файл.</string>
+    <string name="ab_update_downloading">Загрузка обновления…</string>
+    <string name="ab_update_downloading_pct">Загрузка обновления: %1$d%%</string>
+    <string name="ab_update_verifying">Проверка целостности SHA-256…</string>
+    <string name="ab_update_error_title">Не удалось обновить</string>
+    <string name="ab_update_network_error">Ошибка подключения к GitHub: %1$s</string>
+    <string name="ab_update_rate_limited">Превышен лимит запросов к GitHub. Попробуйте позже.</string>
+    <string name="ab_update_untrusted_url">Ссылка на загрузку обновления не прошла проверку безопасности.</string>
+    <string name="ab_update_size_limit_exceeded">Размер файла обновления превышает допустимый лимит.</string>
+    <string name="ab_update_checksum_missing">В релизе отсутствует SHA-256 сумма для проверки APK.</string>
+    <string name="ab_update_checksum_mismatch">Ошибка проверки целостности APK (SHA-256 не совпал). Установка отменена.</string>
+    <string name="ab_update_permission_title">Разрешите установку</string>
+    <string name="ab_update_permission_message">Для установки обновлений с GitHub разрешите Антибомберу установку приложений из этого источника, затем вернитесь.</string>
+    <string name="ab_update_open_settings">Настройки</string>
+    <string name="ab_update_installer_failed">Не удалось открыть установщик Android.</string>
+
+    <!-- Диагностический отчёт -->
+    <string name="ab_diagnostics_title">Диагностический отчёт</string>
+    <string name="ab_diagnostics_privacy_note">Отчёт содержит настройки, состояние системы и последние ошибки. В нём нет текстов СМС и личных номеров.</string>
+    <string name="ab_diagnostics_share">Поделиться отчётом</string>
+    <string name="ab_diagnostics_save_file">Сохранить в файл</string>
+    <string name="ab_diagnostics_saved">Отчёт сохранён</string>
+    <string name="ab_diagnostics_save_failed">Не удалось сохранить отчёт</string>
+    <string name="ab_diagnostics_share_failed">Не удалось поделиться отчётом</string>
+</resources>

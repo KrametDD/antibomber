@@ -1,7 +1,9 @@
 package com.defense.antibomber;
 
+import com.defense.antibomber.domain.PhoneNormalizer;
+
+import java.util.Collections;
 import java.util.HashSet;
-import java.util.Locale;
 import java.util.Set;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
@@ -14,22 +16,40 @@ public final class SmsDeliveryPolicy {
     public record Decision(Delivery delivery, Reason reason) { }
 
     private static final Pattern LINE_BREAK = Pattern.compile("\\R");
-    private static final Pattern WHITESPACE = Pattern.compile("[\\p{Zs}\\s]+");
-    private static final Pattern PHONE = Pattern.compile("\\+?[0-9(). -]+");
     private static final Pattern PHONE_NUMBER = Pattern.compile("\\+?[0-9]+");
-    private static final Pattern PHONE_SEPARATORS = Pattern.compile("[(). -]");
 
     private SmsDeliveryPolicy() { }
 
     public static Decision evaluate(boolean enabled, Mode mode, boolean keepInHistory, String allowList,
                                     String blockList, String sender, Supplier<ContactStatus> contactLookup) {
         if (!enabled) return new Decision(Delivery.NORMAL, Reason.SHIELD_OFF);
+        return evaluate(enabled, mode, keepInHistory, parseList(allowList), parseList(blockList),
+                sender, PhoneNormalizer.DEFAULT_REGION, contactLookup);
+    }
 
-        boolean discardOutside = mode == Mode.DISCARD_OUTSIDE_ALLOWLIST;
+    public static Decision evaluate(boolean enabled, Mode mode, boolean keepInHistory,
+                                    Set<String> normalizedAllowList, Set<String> normalizedBlockList,
+                                    String sender, Supplier<ContactStatus> contactLookup) {
+        return evaluate(enabled, mode, keepInHistory, normalizedAllowList, normalizedBlockList,
+                sender, PhoneNormalizer.DEFAULT_REGION, contactLookup);
+    }
+
+    public static Decision evaluate(boolean enabled, Mode mode, boolean keepInHistory,
+                                    Set<String> normalizedAllowList, Set<String> normalizedBlockList,
+                                    String sender, String defaultRegion,
+                                    Supplier<ContactStatus> contactLookup) {
+        if (!enabled) return new Decision(Delivery.NORMAL, Reason.SHIELD_OFF);
+
+        Mode effectiveMode = mode != null ? mode : Mode.SILENT;
+        boolean discardOutside = effectiveMode == Mode.DISCARD_OUTSIDE_ALLOWLIST;
         boolean archive = discardOutside && keepInHistory;
-        String address = normalizeSender(sender);
-        if (parseList(allowList).contains(address)) return new Decision(Delivery.ALWAYS_ALLOW, Reason.ALLOW_LIST);
-        if (PHONE_NUMBER.matcher(address).matches()) {
+        String address = normalizeSender(sender, defaultRegion);
+        boolean hasAddress = !address.isEmpty();
+
+        if (hasAddress && normalizedAllowList != null && normalizedAllowList.contains(address)) {
+            return new Decision(Delivery.ALWAYS_ALLOW, Reason.ALLOW_LIST);
+        }
+        if (hasAddress && PHONE_NUMBER.matcher(address).matches() && contactLookup != null) {
             ContactStatus contact = contactLookup.get();
             if (contact == ContactStatus.ALLOWED) return new Decision(Delivery.ALWAYS_ALLOW, Reason.CONTACT);
             if (contact == ContactStatus.UNAVAILABLE) {
@@ -40,7 +60,8 @@ public final class SmsDeliveryPolicy {
         if (discardOutside) {
             return new Decision(archive ? Delivery.STORE_IN_HISTORY : Delivery.DISCARD, Reason.OUTSIDE_ALLOW_LIST);
         }
-        if (mode == Mode.DISCARD_BLOCKED && parseList(blockList).contains(address)) {
+        if (effectiveMode == Mode.DISCARD_BLOCKED && hasAddress
+                && normalizedBlockList != null && normalizedBlockList.contains(address)) {
             return new Decision(Delivery.DISCARD, Reason.BLOCK_LIST);
         }
         return new Decision(Delivery.STORE_WITHOUT_ALERT, Reason.OUTSIDE_ALLOW_LIST);
@@ -63,6 +84,7 @@ public final class SmsDeliveryPolicy {
     }
 
     private static Set<String> parseList(String list) {
+        if (list == null || list.isEmpty()) return Collections.emptySet();
         Set<String> senders = new HashSet<>();
         for (String line : LINE_BREAK.split(list, -1)) {
             String sender = normalizeSender(line);
@@ -72,7 +94,10 @@ public final class SmsDeliveryPolicy {
     }
 
     static String normalizeSender(String sender) {
-        String name = WHITESPACE.matcher(sender).replaceAll(" ").trim().toLowerCase(Locale.ROOT);
-        return PHONE.matcher(name).matches() ? PHONE_SEPARATORS.matcher(name).replaceAll("") : name;
+        return PhoneNormalizer.normalizeKey(sender);
+    }
+
+    static String normalizeSender(String sender, String defaultRegion) {
+        return PhoneNormalizer.normalizeKey(sender, defaultRegion);
     }
 }

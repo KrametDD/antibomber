@@ -1,6 +1,6 @@
 package com.defense.antibomber;
 
-import java.util.Locale;
+import com.defense.antibomber.domain.PhoneNormalizer;
 
 public class BlockedLogItem {
     private final String sender;
@@ -44,12 +44,6 @@ public class BlockedLogItem {
     }
 
     boolean matches(String query) {
-        String textQuery = query.toLowerCase(Locale.ROOT);
-        if (sender.toLowerCase(Locale.ROOT).contains(textQuery)
-                || (body != null && body.toLowerCase(Locale.ROOT).contains(textQuery))) return true;
-
-        String senderQuery = SmsDeliveryPolicy.normalizeSender(query);
-        return address != null && !senderQuery.isEmpty()
-                && SmsDeliveryPolicy.normalizeSender(address).contains(senderQuery);
+        return PhoneNormalizer.matchesSearch(query, sender, address, body);
     }
 }

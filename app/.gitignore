@@ -1,4 +1,5 @@
 /build
-/schemas/
+/schemas/*
+!/schemas/com.defense.antibomber.data.AntiBomberDatabase/
 /foss/
 /gplay/

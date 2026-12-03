@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/actionExportSenders"
+        android:icon="@drawable/ab_ic_export"
+        android:title="@string/ab_senders_export"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/actionImportSenders"
+        android:icon="@drawable/ab_ic_import"
+        android:title="@string/ab_senders_import"
+        app:showAsAction="ifRoom" />
+</menu>

@@ -1,3 +1,5 @@
+import io.gitlab.arturbosch.detekt.Detekt
+import io.gitlab.arturbosch.detekt.DetektCreateBaselineTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jetbrains.kotlin.konan.properties.Properties
@@ -25,7 +27,7 @@ fun hasSigningVars(): Boolean {
 
 base {
     val versionCode = project.property("VERSION_CODE").toString().toInt()
-    archivesName = "messages-$versionCode"
+    archivesName = "antibomber-$versionCode"
 }
 
 android {
@@ -84,11 +86,15 @@ android {
     flavorDimensions.add("variants")
     productFlavors {
         register("foss")
-        register("gplay")
     }
 
     sourceSets {
         getByName("main").java.directories.add("src/main/kotlin")
+        getByName("test").java.directories.add("src/test/kotlin")
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
 
     compileOptions {
@@ -115,7 +121,7 @@ android {
     namespace = "org.fossify.messages"
 
     lint {
-        checkReleaseBuilds = false
+        checkReleaseBuilds = true
         abortOnError = true
         warningsAsErrors = false
         baseline = file("lint-baseline.xml")
@@ -136,18 +142,37 @@ detekt {
     allRules = false
 }
 
+tasks.withType<Detekt>().configureEach {
+    jvmTarget = project.libs.versions.app.build.kotlinJVMTarget.get()
+}
+
+tasks.withType<DetektCreateBaselineTask>().configureEach {
+    jvmTarget = project.libs.versions.app.build.kotlinJVMTarget.get()
+}
+
 dependencies {
     implementation(libs.fossify.commons)
     implementation(libs.eventbus)
     implementation(libs.indicator.fast.scroll)
     implementation(libs.mmslib)
+    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.lifecycle.process)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.material)
     implementation(libs.ez.vcard)
+    implementation(libs.libphonenumber)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.bundles.room)
     ksp(libs.androidx.room.compiler)
     detektPlugins(libs.compose.detekt)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core.ktx)
+    testImplementation(libs.androidx.room.testing)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

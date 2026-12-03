@@ -6,6 +6,7 @@ import android.content.Intent
 import android.provider.Telephony
 import com.defense.antibomber.FilterLog
 import com.defense.antibomber.SmsDeliveryPolicy.Delivery
+import com.defense.antibomber.SmsDeliveryPolicy.Reason
 import org.fossify.commons.extensions.baseConfig
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.isNumberBlocked
@@ -24,8 +25,8 @@ import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.extensions.shouldUnarchive
 import org.fossify.messages.extensions.showReceivedMessageNotification
 import org.fossify.messages.extensions.updateConversationArchivedStatus
-import org.fossify.messages.helpers.ReceiverUtils.isMessageFilteredOut
 import org.fossify.messages.helpers.AntiBomberSettings
+import org.fossify.messages.helpers.ReceiverUtils.isMessageFilteredOut
 import org.fossify.messages.helpers.refreshConversations
 import org.fossify.messages.helpers.refreshMessages
 import org.fossify.messages.models.Message
@@ -34,65 +35,171 @@ class SmsReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val pending = goAsync()
-        val appContext = context.applicationContext
+        val appContext = context.applicationContext ?: context
 
         ensureBackgroundThread {
             try {
-                val parts = Telephony.Sms.Intents.getMessagesFromIntent(intent)
-                if (parts.isEmpty()) return@ensureBackgroundThread
-
-                // this is how it has always worked, but need to revisit this.
-                val address = parts.last().originatingAddress.orEmpty()
-                if (address.isBlank()) return@ensureBackgroundThread
-                val delivery = AntiBomberSettings.onSms(appContext, address)
-                if (delivery == Delivery.DISCARD) {
-                    FilterLog.record(appContext, address, delivery)
-                    return@ensureBackgroundThread
-                }
-
-                val body = buildString { parts.forEach { append(it.messageBody.orEmpty()) } }
-                val date = System.currentTimeMillis()
-                val subject = parts.last().pseudoSubject.orEmpty()
-                val subscriptionId = intent.getIntExtra("subscription", -1)
-                if (delivery == Delivery.STORE_IN_HISTORY &&
-                    FilterLog.storeInHistory(appContext, address, body, subject, date, subscriptionId)
-                ) {
-                    return@ensureBackgroundThread
-                }
-
-                if (delivery == Delivery.NORMAL) {
-                    if (isMessageFilteredOut(appContext, body)) return@ensureBackgroundThread
-                    if (appContext.isNumberBlocked(address)) return@ensureBackgroundThread
-                    if (appContext.baseConfig.blockUnknownNumbers) {
-                        val privateCursor =
-                            appContext.getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true)
-                        val result = SimpleContactsHelper(appContext).existsSync(address, privateCursor)
-                        if (result == ContactLookupResult.NotFound) return@ensureBackgroundThread
-                    }
-                }
-
-                val threadId = appContext.getThreadId(address)
-                val notify = delivery == Delivery.NORMAL || delivery == Delivery.ALWAYS_ALLOW
-
-                handleMessageSync(
-                    context = appContext,
-                    address = address,
-                    subject = subject,
-                    body = body,
-                    date = date,
-                    threadId = threadId,
-                    subscriptionId = subscriptionId,
-                    status = parts.last().status,
-                    showNotification = notify
-                )
-                if (!notify) {
-                    FilterLog.record(appContext, address, Delivery.STORE_WITHOUT_ALERT)
-                }
+                handleSmsIntent(appContext, intent)
             } finally {
-                pending.finish()
+                pending?.finish()
             }
         }
     }
+
+    internal fun handleSmsIntent(appContext: Context, intent: Intent) {
+        val parts = Telephony.Sms.Intents.getMessagesFromIntent(intent)
+        if (parts.isEmpty()) return
+
+        val address = parts.firstNotNullOfOrNull { it.originatingAddress?.takeIf(String::isNotBlank) }.orEmpty()
+        val body = buildString { parts.forEach { append(it.messageBody.orEmpty()) } }
+        val subject = parts.last().pseudoSubject.orEmpty()
+        val subscriptionId = intent.getIntExtra("subscription", -1)
+        val status = parts.last().status
+        processIncomingSms(
+            appContext = appContext,
+            sms = IncomingSms(
+                address = address,
+                body = body,
+                subject = subject,
+                date = System.currentTimeMillis(),
+                subscriptionId = subscriptionId,
+                status = status,
+            ),
+        )
+    }
+
+    internal fun processIncomingSms(
+        appContext: Context,
+        address: String,
+        body: String,
+        subject: String = "",
+        date: Long = System.currentTimeMillis(),
+        subscriptionId: Int = -1,
+        status: Int = Telephony.Sms.STATUS_NONE,
+    ) {
+        processIncomingSms(
+            appContext = appContext,
+            sms = IncomingSms(
+                address = address,
+                body = body,
+                subject = subject,
+                date = date,
+                subscriptionId = subscriptionId,
+                status = status,
+            ),
+        )
+    }
+
+    private fun processIncomingSms(appContext: Context, sms: IncomingSms) {
+        val decision = AntiBomberSettings.inspectSender(appContext, sms.address)
+        val delivery = decision.delivery()
+        val reason = decision.reason()
+
+        when (delivery) {
+            Delivery.DISCARD -> {
+                FilterLog.record(appContext, sms.address, delivery, reason)
+            }
+
+            Delivery.NORMAL -> {
+                if (sms.address.isBlank() || isFilteredByFossify(appContext, sms.address, sms.body)) return
+                deliverToInbox(appContext, sms, showNotification = true)
+            }
+
+            Delivery.ALWAYS_ALLOW -> {
+                deliverToInbox(appContext, sms, showNotification = true)
+            }
+
+            Delivery.STORE_IN_HISTORY -> {
+                val stored = FilterLog.storeInHistory(
+                    appContext,
+                    sms.address,
+                    sms.body,
+                    sms.subject,
+                    sms.date,
+                    sms.subscriptionId,
+                    reason,
+                )
+                if (!stored && sms.address.isNotBlank()) {
+                    deliverSilently(appContext, sms, reason, quarantineOnInvalidThread = false)
+                }
+            }
+
+            Delivery.STORE_WITHOUT_ALERT -> {
+                deliverSilently(appContext, sms, reason, quarantineOnInvalidThread = true)
+            }
+        }
+    }
+
+    private fun isFilteredByFossify(appContext: Context, address: String, body: String): Boolean {
+        if (isMessageFilteredOut(appContext, body)) return true
+        if (appContext.isNumberBlocked(address)) return true
+        if (appContext.baseConfig.blockUnknownNumbers) {
+            val privateCursor =
+                appContext.getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true)
+            val result = SimpleContactsHelper(appContext).existsSync(address, privateCursor)
+            if (result == ContactLookupResult.NotFound) return true
+        }
+        return false
+    }
+
+    private fun deliverToInbox(appContext: Context, sms: IncomingSms, showNotification: Boolean) {
+        val threadId = appContext.getThreadId(sms.address)
+        handleMessageSync(
+            context = appContext,
+            address = sms.address,
+            subject = sms.subject,
+            body = sms.body,
+            date = sms.date,
+            threadId = threadId,
+            subscriptionId = sms.subscriptionId,
+            status = sms.status,
+            showNotification = showNotification,
+        )
+    }
+
+    private fun deliverSilently(
+        appContext: Context,
+        sms: IncomingSms,
+        reason: Reason,
+        quarantineOnInvalidThread: Boolean,
+    ) {
+        val threadId = if (sms.address.isBlank()) 0L else appContext.getThreadId(sms.address)
+        if (sms.address.isBlank() || threadId <= 0L) {
+            if (quarantineOnInvalidThread) {
+                FilterLog.storeInHistory(
+                    appContext,
+                    sms.address,
+                    sms.body,
+                    sms.subject,
+                    sms.date,
+                    sms.subscriptionId,
+                    reason,
+                )
+            }
+            return
+        }
+        handleMessageSync(
+            context = appContext,
+            address = sms.address,
+            subject = sms.subject,
+            body = sms.body,
+            date = sms.date,
+            threadId = threadId,
+            subscriptionId = sms.subscriptionId,
+            status = sms.status,
+            showNotification = false,
+        )
+        FilterLog.record(appContext, sms.address, Delivery.STORE_WITHOUT_ALERT, reason)
+    }
+
+    private data class IncomingSms(
+        val address: String,
+        val body: String,
+        val subject: String,
+        val date: Long,
+        val subscriptionId: Int,
+        val status: Int,
+    )
 
     private fun handleMessageSync(
         context: Context,

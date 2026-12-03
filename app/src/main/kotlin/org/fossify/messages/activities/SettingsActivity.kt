@@ -2,7 +2,13 @@ package org.fossify.messages.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.graphics.ColorUtils
+import com.defense.antibomber.FilterLog
 import org.fossify.commons.activities.ManageBlockedNumbersActivity
 import org.fossify.commons.dialogs.ChangeDateTimeFormatDialog
 import org.fossify.commons.dialogs.ConfirmationDialog
@@ -15,6 +21,7 @@ import org.fossify.commons.extensions.formatWithDeprecatedBadge
 import org.fossify.commons.extensions.getBlockedNumbers
 import org.fossify.commons.extensions.getFontSizeText
 import org.fossify.commons.extensions.getProperPrimaryColor
+import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
@@ -200,9 +207,17 @@ class SettingsActivity : SimpleActivity() {
         }
     }
 
+    private fun isAntiBomberShieldEnabled(): Boolean =
+        getSharedPreferences(FilterLog.PREFS_NAME, MODE_PRIVATE)
+            .getBoolean(FilterLog.KEY_SHIELD_ENABLED, false)
+
     private fun setupManageBlockedNumbers() = binding.apply {
-        settingsManageBlockedNumbers.text =
-            getString(org.fossify.commons.R.string.manage_blocked_numbers)
+        settingsManageBlockedNumbers.text = formatBlockedSettingTitle(
+            title = getString(org.fossify.commons.R.string.manage_blocked_numbers),
+            hint = getString(R.string.antibomber_shield_priority_hint),
+            shieldEnabled = isAntiBomberShieldEnabled(),
+            baseTextColor = getProperTextColor()
+        )
         settingsManageBlockedNumbersHolder.beVisible()
         settingsManageBlockedNumbersHolder.setOnClickListener {
             Intent(this@SettingsActivity, ManageBlockedNumbersActivity::class.java).apply {
@@ -212,8 +227,12 @@ class SettingsActivity : SimpleActivity() {
     }
 
     private fun setupManageBlockedKeywords() = binding.apply {
-        settingsManageBlockedKeywords.text =
-            getString(R.string.manage_blocked_keywords)
+        settingsManageBlockedKeywords.text = formatBlockedSettingTitle(
+            title = getString(R.string.manage_blocked_keywords),
+            hint = getString(R.string.antibomber_shield_priority_hint),
+            shieldEnabled = isAntiBomberShieldEnabled(),
+            baseTextColor = getProperTextColor()
+        )
 
         settingsManageBlockedKeywordsHolder.setOnClickListener {
             Intent(this@SettingsActivity, ManageBlockedKeywordsActivity::class.java).apply {
@@ -460,4 +479,38 @@ class SettingsActivity : SimpleActivity() {
             else -> R.string.mms_file_size_limit_none
         }
     )
+
+    companion object {
+        private const val SHIELD_HINT_TEXT_SCALE = 0.85f
+        private const val SHIELD_HINT_ALPHA = 153
+
+        internal fun formatBlockedSettingTitle(
+            title: String,
+            hint: String,
+            shieldEnabled: Boolean,
+            baseTextColor: Int
+        ): CharSequence {
+            if (!shieldEnabled) {
+                return title
+            }
+            val hintColor = ColorUtils.setAlphaComponent(baseTextColor, SHIELD_HINT_ALPHA)
+            return SpannableStringBuilder(title).apply {
+                append('\n')
+                val hintStart = length
+                append(hint)
+                setSpan(
+                    RelativeSizeSpan(SHIELD_HINT_TEXT_SCALE),
+                    hintStart,
+                    length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                setSpan(
+                    ForegroundColorSpan(hintColor),
+                    hintStart,
+                    length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+        }
+    }
 }

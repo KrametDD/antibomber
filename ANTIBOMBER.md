@@ -30,6 +30,6 @@
 
 ## Сборка и лицензия
 
-JDK 17, Android SDK 36. В корне проекта выполните `gradlew.bat :app:assembleFossDebug`. APK находится в `app/build/outputs/apk/foss/debug/`.
+JDK 21, Android SDK 36. В корне проекта выполните `./gradlew :app:assembleFossDebug` (Linux/macOS) или `gradlew.bat :app:assembleFossDebug` (Windows). APK находится в `app/build/outputs/apk/foss/debug/`.
 
 Клиент СМС/MMS основан на [Fossify Messages 1.10.2](https://github.com/FossifyOrg/Messages/tree/1.10.2). Проект и изменения AntiBomber распространяются под GPLv3. Текст лицензии находится в `LICENSE`.
